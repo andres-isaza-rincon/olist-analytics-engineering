@@ -61,3 +61,5 @@ edito → Ctrl + S → git add → git commit → git push
 - Mi PC no tiene winget; instalé Git desde la página oficial.
 - Escribí `- m` con espacio y salió error. Va pegado: `-m`. Con la flecha ↑ recupero el último comando.
 - La primera vez el push se quedó esperando la autorización del navegador; al autorizar, terminó solo.
+
+### ID del proyecto: olist-analytics-518502
