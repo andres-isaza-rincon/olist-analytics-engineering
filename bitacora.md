@@ -63,3 +63,50 @@ edito → Ctrl + S → git add → git commit → git push
 - La primera vez el push se quedó esperando la autorización del navegador; al autorizar, terminó solo.
 
 ### ID del proyecto: olist-analytics-518502
+
+## 21 de diciembre de 2026
+
+### Qué hice
+- Creé mi proyecto en Google Cloud (ID: olist-analytics-518502).
+- Descargué los 9 CSV de Olist desde Kaggle y los dejé en una carpeta aparte, porque los datos crudos no se suben a GitHub.
+- Creé mi primer dataset en BigQuery: olist_raw.
+
+### Qué aprendí (en mis palabras)
+- BigQuery es un motor de base de datos, pero en la nube y pensado para analizar muchos datos. O sea que no instalo nada.
+- El Sandbox es la versión gratis y no pide tarjeta.
+- Un dataset es digamos que como un esquema en SQL Server: una carpeta que agrupa tablas.
+- "raw" significa crudo: ahí van los datos tal como llegaron.
+- La ubicación es dónde se guardan los datos. Elegí US y no se puede cambiar después, así que todo lo demás va en US.
+- El equivalente en AWS es Redshift y en Microsoft es Fabric.
+
+### Dudas o tropiezos
+- 
+## 21 de diciembre de 2026
+
+### Qué hice
+- Creé mi proyecto en Google Cloud (ID: olist-analytics-518502).
+- Descargué los 9 CSV de Olist y los dejé en una carpeta aparte, porque los datos crudos no se suben a GitHub.
+- Creé el dataset olist_raw en BigQuery y subí las 9 tablas.
+- Revisé que las tablas hubieran quedado bien.
+- Hice mi primera consulta: cuántos pedidos hay por estado.
+
+### Qué aprendí (en mis palabras)
+- BigQuery es un motor de base de datos, pero en la nube y pensado para analizar muchos datos. El Sandbox es la versión gratis; las tablas se borran a los 60 días.
+- Un dataset es digamos que como un esquema en SQL Server: una carpeta que agrupa tablas.
+- "raw" significa crudo: los datos tal como llegaron.
+- La ubicación es dónde se guardan los datos. Elegí US y no se cambia después.
+- La detección automática adivina el tipo de cada columna, como Power Query. Pero se equivoca: el código postal quedó como número y pierde el cero inicial, igual que en Excel.
+- Para saber si una tabla subió bien, comparo las columnas y el número de filas contra el origen.
+- El ingeniero de datos carga lo crudo, el Analytics Engineer lo limpia y lo prueba, y el analista de BI arma los informes.
+- dbt se instala con Python, pero uno escribe SQL. O sea que la base es la cocina, los SQL son las recetas y dbt es el jefe de cocina.
+- Run Query sirve para explorar; dbt es como "Actualizar todo" en Power Query: corre todo en orden y lo prueba.
+- La IA ayuda a encontrar problemas en los datos, pero la corrección debe quedar escrita en reglas fijas.
+- GROUP BY es como una tabla dinámica: agrupa por una columna y COUNT cuenta cada grupo.
+
+### Comandos nuevos
+- SELECT, COUNT(*), AS, FROM, GROUP BY, ORDER BY ... DESC
+- En BigQuery la tabla se llama `proyecto.dataset.tabla`, entre comillas invertidas.
+
+### Dudas o tropiezos
+- Las reseñas traen Enter dentro de los comentarios; tuve que marcar "Saltos de línea en secciones entrecomilladas".
+- En la tabla de traducción escribí yo las columnas y omití la fila de títulos.
