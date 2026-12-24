@@ -110,3 +110,42 @@ edito → Ctrl + S → git add → git commit → git push
 ### Dudas o tropiezos
 - Las reseñas traen Enter dentro de los comentarios; tuve que marcar "Saltos de línea en secciones entrecomilladas".
 - En la tabla de traducción escribí yo las columnas y omití la fila de títulos.
+
+## 23 de diciembre de 2026
+
+### Qué hice
+- Revisé los datos crudos de Olist con SQL (eso se llama perfilado).
+- Instalé dbt en un entorno virtual y creé el archivo .gitignore.
+
+### Qué encontré
+- La mayoría paga con tarjeta de crédito. Hay 3 pagos "not_defined", pero son pedidos cancelados y con valor 0.
+- No hay pedidos repetidos: 99.441 filas y 99.441 pedidos.
+- 2.965 pedidos no tienen fecha de entrega. Casi todos es normal, porque no han llegado o se cancelaron. Lo raro son 8 que dicen "entregado" y no tienen la fecha.
+- São Paulo tiene el 42% de los pedidos.
+- Solo 2.997 personas de 96.096 volvieron a comprar, o sea el 3,1%.
+
+### Qué aprendí (en mis palabras)
+- GROUP BY es como la tabla dinámica: si pongo una columna y un COUNT, esa columna va en el GROUP BY.
+- WHERE filtra antes de agrupar y HAVING filtra después de contar. HAVING es como "teniendo".
+- COUNT(columna) se salta los vacíos, como CONTARA en Excel.
+- El JOIN normal trae solo lo que coincide. El LEFT JOIN trae todo lo de la izquierda, y lo que no tiene pareja sale null.
+- Ojo: un JOIN puede repetir filas. Un pedido con 3 productos sale 3 veces, y ahí toca usar COUNT(DISTINCT).
+- customer_id cambia en cada pedido, customer_unique_id es la persona.
+- Antes de borrar un dato raro, toca investigar de dónde viene.
+- El entorno virtual es como una cocina aparte para cada proyecto. El .gitignore es la lista de lo que no se sube a GitHub.
+
+### Mis decisiones
+- Medir la entrega en tres partes: despacho, transporte y punta a punta.
+- Si a un pedido le falta una fecha, queda por fuera de ese indicador, pero se sigue contando como pedido.
+
+### Comandos nuevos
+- py -3.12 -m venv .venv (crear el entorno)
+- Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned (permiso temporal)
+- .\.venv\Scripts\Activate.ps1 (activar el entorno)
+- python -m pip install dbt-core dbt-bigquery (instalar dbt)
+- dbt --version (ver que quedó instalado)
+
+### Dudas o tropiezos
+- Puse una columna junto a un COUNT sin GROUP BY y me salió error, dos veces.
+- Creía que el JOIN normal traía todo de las dos tablas.
+- No vi a la primera que lo raro eran los "delivered" sin fecha. Tengo que leer los resultados con más calma.
